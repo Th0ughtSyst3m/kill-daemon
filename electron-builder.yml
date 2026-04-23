@@ -1,0 +1,68 @@
+appId: com.killdaemon.sc
+productName: KillDaemonSC
+
+# Separate builder output to avoid mixing with renderer build
+directories:
+  output: "release"
+
+files:
+  # ✅ Only the compiled renderer assets
+  - "build/renderer/**"
+
+  # ✅ Main & overlay runtime
+  - "src/main/**"
+  - "src/overlay/**"
+
+  # ✅ Runtime manifest
+  - "package.json"
+
+  # ❌ Global junk filters
+  - "!**/*.map"
+  - "!**/*.md"
+  - "!**/LICENSE*"
+  - "!**/CHANGELOG*"
+  - "!**/__tests__/**"
+  - "!**/test/**"
+  - "!**/tests/**"
+  - "!**/example/**"
+  - "!**/examples/**"
+  - "!**/benchmark/**"
+  - "!**/benchmarks/**"
+  - "!**/docs/**"
+  - "!**/doc/**"
+
+  # ❌ Make sure builder artifacts never get picked up
+  - "!dist/**"
+  - "!release/**"
+
+  # ❌ Heavy native build junk
+  - "!**/node_modules/**/build/**/obj/**"
+  - "!**/node_modules/**/build/**/Debug/**"
+  - "!**/node_modules/**/build/**/Release/*.lib"
+  - "!**/node_modules/**/build/**/Release/*.pdb"
+  - "!**/node_modules/**/prebuilds/**"
+  - "!**/node_modules/**/.cache/**"
+
+# Unpack only the single native addon
+asarUnpack:
+  - "node_modules/better-sqlite3/build/Release/better_sqlite3.node"
+
+# (Optional) omit dev deps when electron-builder installs production deps
+npmArgs:
+  - "--omit=dev"
+
+electronLanguages:
+  - en-US
+
+compression: maximum
+
+win:
+  target: nsis
+  icon: "src/main/assets/tray.ico"
+
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  runAfterFinish: true

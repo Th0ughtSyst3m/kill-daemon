@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App baseline */
+@layer base {
+
+    html,
+    body,
+    #root {
+        height: 100%;
+    }
+
+    body {
+        @apply bg-surface-900 text-white antialiased;
+        /* remove OS scrollbar on the app window */
+        overflow: hidden;
+    }
+
+    #root {
+        overflow: hidden;
+    }
+}
+
+/* Helpers for Electron titlebar drag regions */
+.drag {
+    -webkit-app-region: drag;
+}
+
+.no-drag {
+    -webkit-app-region: no-drag;
+}
